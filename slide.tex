@@ -225,6 +225,57 @@
     水色の部分に接続されたLEDを簡単にチカチカさせることができるよ。}
 \end{frame}
 
+\section{簡単すぎるのでもうすこし頑張る}
+\note{%
+  これでおわりにしてもいいんだけど、
+  これではあまりにも簡単なのでもう少しだけ頑張ってみるよ。}
+
+\begin{frame}{パラレルI/Oポートを制御するのは簡単}
+  \only<1>{\includegraphics[width=\textwidth]{./images/z80pio.png}}%
+  \only<2>{\includegraphics[width=\textwidth]{./images/z80pio2.png}}%
+  \note{%
+    ポートを制御する方法は、
+    Z80 PIOのデータシートに書いてあるので簡単だよ。
+    でもZ80 PIOのデータシートは英語で書いてあるので難しそうだよ。
+    気合を入れて読んでみると、書いてある内容は簡単だよ。
+    最も簡単な設定では、
+    モードを設定するためのワードと
+    入出力を設定するためのワードとの
+    二つの制御ワードを送信するだけでよいので簡単だよ。}
+\end{frame}
+
+\begin{frame}{モニターROMにはBASICが搭載されているので簡単}
+  \includegraphics[width=\textwidth]{./images/monitor-rom2.png}
+  \note{%
+    このモニターROMには
+    BASICインタプリタが搭載されているので簡単だよ。
+    （本当は、インタープリタのモニターROMという扱いだけれども、
+    簡単なBASICインタプリタとして使えるので簡単だよ。）
+    BASICはその名前に初心者向けが銘打たれているので簡単だよ。}
+\end{frame}
+
+\begin{frame}{BASICからポートを制御するプログラムは簡単}
+  \begin{flushleft}\ttfamily
+    10 OUT \&H1D \&HCF~~~~~~\only<2>{\smash{\raisebox{-.5\baselineskip}{\sffamily PIOポートA初期設定}}}\\
+    20 OUT \&H1D \&H00~~~~\\
+    30 OUT \&H1C \&HFF~~~~~~\only<2>{{\sffamily 全点灯}}\\
+    40 FOR I=0 TO 1000~~~~\only<2>{\smash{\raisebox{-.5\baselineskip}{\sffamily 雑に時間稼ぎ}}}\\
+    50 NEXT I~~~~~~~~~~~~~\\
+    60 OUT \&H1C \&H00~~~~~~\only<2>{{\sffamily 全消灯}}\\
+    70 FOR I=0 TO 1000~~~~\only<2>{\smash{\raisebox{-.5\baselineskip}{\sffamily 雑に時間稼ぎ}}}\\
+    80 NEXT I~~~~~~~~~~~~~\\
+    90 GOTO 30~~~~~~~~~~~~\only<2>{{\sffamily 無限ループ}}
+  \end{flushleft}
+  \note{%
+    プログラムはたったの9行だけなので簡単だよ。
+    処理の内容も簡単だよ。
+    PIOポートAの初期設定を行って、
+    LEDを全部点灯させて、
+    雑にループして時間を稼いで、
+    LEDを全部消灯させて、
+    雑にループして時間を稼いで、
+    あとは無限ループしているだけなので簡単だよ。}
+\end{frame}
 
 \appendix
 \setbeamertemplate{page number in head/foot}[default]
