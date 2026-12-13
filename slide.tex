@@ -396,6 +396,63 @@
     基板を用意して半田付けをするだけなので簡単だよ。}
 \end{frame}
 
+\section{プログラミングは簡単}
+\note{%
+  ROMが用意できたので、簡単にプログラミングをしていくよ。}
+
+\begin{frame}{メモリ容量は16バイトしかないので簡単}
+  \centering
+  \raisebox{-.5\height}{\includegraphics[width=.4\linewidth]{./images/switch.jpg}}
+  \only<1>{\huge ${}=128\times{}$}%
+  \only<2>{\huge ${}=16\times8\times{}$}%
+  \raisebox{-.5\height}{\includegraphics[width=.25\linewidth]{./images/romswitch-crop.pdf}}
+  \note{%
+    まず、用意されたROMだけれども、
+    これはさっきのスイッチの回路が128個並んでいるものなので簡単だよ。
+    128ビットは16バイトなので小さくて簡単だよ。}
+\end{frame}
+
+\begin{frame}{16バイトのプログラムでLEDを点滅させるのは簡単}
+  \begin{flushleft}\ttfamily
+    0x00:~3E~CF~:~LD~~A,~0xCF~~~~~\only<2>{\smash{\raisebox{-.5\baselineskip}{\sffamily PIO-Aモード設定}}}\\
+    0x02:~D3~1D~:~OUT~(0x1D),~A~~~\\
+    0x04:~AF~~~~:~XOR~A~~~~~~~~~~~\only<2>{\smash{\raisebox{-.5\baselineskip}{\sffamily PIO-A入出力設定}}}\\
+    0x05:~D3~1D~:~OUT~(0x1D),~A~~~\\
+    0x07:~D3~1C~:~OUT~(0x1C),~A~~~\only<2>{\smash{\sffamily 端子電圧切り替え}}\\
+    0x09:~04~~~~:~INC~B~~~~~~~~~~~\\
+    0x0A:~E3~~~~:~EX~~(SP), HL~~~~\only<2>{\smash{\sffamily 雑なループで時間稼ぎ}}\\
+    0x0B:~20~FC~:~JR~~NZ,~-0x04~~~\\
+    0x0D:~3C~~~~:~INC~A~~~~~~~~~~~\only<2>{\smash{\sffamily 出力パターン切り替え}}\\
+    0x0E:~18~F7~:~JR~~-0x09~~~~~~~\only<2>{\smash{\sffamily 0x07番地まで戻る}}\\
+  \end{flushleft}
+  \note{%
+    プログラムはたったの10行だけなので簡単だよ。
+    処理の内容も簡単だよ。
+    PIOポートAの初期設定を行って、
+    LEDに適当な点灯パターンを出力して、
+    雑にループして時間を稼いで、
+    点灯パターンを変更して、
+    あとは無限ループしているだけなので簡単だよ。}
+\end{frame}
+
+\begin{frame}{ROMにプログラムを書き込むのは簡単}
+  \centering
+  \only<1>{\includegraphics[height=.85\textheight]{./images/programme2.jpg}}%
+  \only<2>{\includegraphics[height=.85\textheight]{./images/programme.jpg}}
+  \note{%
+    ROMにプログラムを書き込むのは簡単だよ。
+    さっき得られたプログラムの機械語を
+    スイッチのON/OFFで表現すればいいので簡単だよ。}
+\end{frame}
+
+\begin{frame}{これをSuper AKI-80に接続すれば簡単}
+  \centering\huge
+  ここで動画を再生
+  \note{%
+    これをSuper AKI-80に接続して、
+    電源を入れてあげれば簡単にLEDを点滅させられるよ。}
+\end{frame}
+
 \appendix
 \setbeamertemplate{page number in head/foot}[default]
 
