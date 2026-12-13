@@ -55,6 +55,8 @@
 \usepackage{hvlogos,metalogox}
 \usepackage{siunitx}
 \usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
 
 \DeclarePairedDelimiter\pq\lparen\rparen
 
@@ -315,6 +317,83 @@
   \end{minipage}
   \note{%
     ということは、ROMを簡単に作ってしまえばいいんだね。}
+\end{frame}
+
+\section{ROMを作ることは簡単}
+\note{%
+  ROMを作ることは簡単だよ。}
+
+\begin{frame}{ROMのしくみは簡単}
+  \centering
+  \begin{tikzpicture}
+    \node[rectangle, draw, thick, minimum height=1.5in, minimum width=1in]
+        (ROM) {ROM};
+    \draw[-{Stealth[length=.2in]}, very thick]
+        (ROM.east) -- +(1in, 0) node[right]{データ};
+    \draw[-{Stealth[length=.2in]}, very thick]
+        (ROM.west)+(-1in, 0) node[left]{アドレス} -- (ROM.west);
+  \end{tikzpicture}
+  \note{%
+    ROMのしくみは簡単だよ。
+    基本的な仕事は、
+    入力されるアドレスに応じたデータを出力するだけなので簡単だよ。}
+\end{frame}
+
+\begin{frame}{ROMのしくみは簡単}
+  \centering
+  \includegraphics[height=.85\textheight]{./images/romcell.pdf}
+  \note{%
+    ROMの\qty{1}{\bit}に着目してみると、こんな簡単な回路で表現できるよ。
+    ROMはこれが数十万個乗っているだけなので簡単だよ。
+    これは、よく見るMOS-FETのオマケ付きみたいなものが
+    スイッチングしているだけの簡単な回路だよ。}
+\end{frame}
+
+\begin{frame}{ROMのしくみは簡単}
+  \centering
+  \includegraphics[height=.85\textheight]{./images/romswitch.pdf}
+  \note{%
+    FETの部分は、信号をON/OFFできればいいだけなので簡単だよ。
+    要は、この部分はスイッチでも良いので簡単だよ。}
+\end{frame}
+
+\begin{frame}{ROMの回路図の原型は書籍にもあるので簡単}
+  \begin{columns}[c]
+    \begin{column}{.43\linewidth}
+      \hfill
+      \includegraphics[height=.85\textheight]{./images/tsukurikata.jpg}
+      \hfill\null
+    \end{column}
+    \begin{column}{.57\linewidth}
+      渡波 郁 著
+      “\textbf{CPUの創りかた}”\\[.25\baselineskip]
+      {\small 株式会社マイナビ出版\\
+      ISBN: 978-8399-0986}
+      \vspace{\baselineskip}
+
+      10個のICでCPUを自作できる本
+    \end{column}
+  \end{columns}
+  \note{%
+    で、このスイッチを使ったROMについては、
+    書籍にも回路図が紹介されているので簡単だよ。
+    しかも、表紙にあるかわいい女の子が本文中にもでてくるので簡単だよ。}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \includegraphics[height=\textheight]{./images/swrom-a3.pdf}
+  \vspace{-\baselineskip}
+  \note{%
+    そうしたら、これを参考にして回路図を引いて、}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \includegraphics[height=\textheight]{./images/switch.jpg}
+  \vspace{-\baselineskip}
+  \note{%
+    基板を用意して半田付けをするだけなので簡単だよ。}
 \end{frame}
 
 \appendix
