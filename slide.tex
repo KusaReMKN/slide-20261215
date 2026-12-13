@@ -264,6 +264,59 @@
     あとは無限ループしているだけなので簡単だよ。}
 \end{frame}
 
+\section{用意されたROMでは簡単すぎる}
+\note{%
+  BASICでおわりにしてもいいんだけど、
+  やっぱりちょっと簡単すぎるのでもっと頑張ってみるよ。}
+
+\begin{frame}{用意されたROMを使うのは簡単}
+  \centering
+  \raisebox{-.3\height}{\includegraphics[width=5.5em]{./images/eprom.jpeg}}
+  {\huge ${}+{}$}
+  \raisebox{.2\height}{$\begin{pmatrix}
+    \text{チェック用プログラム} \\
+    \text{モニター用プログラム}
+  \end{pmatrix}$}
+  {\huge ${}={}$}
+  \raisebox{-.3\height}{\includegraphics[width=5.5em]{./images/117738.jpg}}
+  \note{%
+    そもそも、秋月電子で売られているモニターROMには、
+    チェック用のプログラムとかモニター用のプログラムとかが
+    予め焼き込まれているので簡単だよ。
+    これは、最近の出来上がったマイコンボードを買ってきて、
+    電源を入れただけと同じくらい簡単過ぎるよ。}
+\end{frame}
+
+\begin{frame}{ROMを用意するのも簡単}
+  \centering
+  \raisebox{-.3\height}{\includegraphics[width=5.5em]{./images/117738.jpg}}
+  {\huge ${}-{}$}
+  \raisebox{.2\height}{$\begin{pmatrix}
+    \text{チェック用プログラム} \\
+    \text{モニター用プログラム}
+  \end{pmatrix}$}
+  {\huge ${}\to{}$}
+  \raisebox{-.3\height}{\includegraphics[width=5.5em]{./images/eprom.jpeg}}
+  \note{%
+    じゃあ、プログラムの書き込まれていないROMを買ってきて、
+    それに自分でプログラムを書いたらいいと思うんだけど、
+    これも簡単だよ。
+    そもそも、秋月電子に売られているモニターROMの窓を開けてしまえば、
+    その中に書き込まれているデータを消すことは簡単だからね。}
+\end{frame}
+
+\begin{frame}[standout]
+  \centering\rmfamily\bfseries\Huge
+  \begin{minipage}[t]{3\baselineskip}%
+    \vbox{\tate
+    そうだ\\
+    ロム、\\
+    作ろう。}
+  \end{minipage}
+  \note{%
+    ということは、ROMを簡単に作ってしまえばいいんだね。}
+\end{frame}
+
 \appendix
 \setbeamertemplate{page number in head/foot}[default]
 
